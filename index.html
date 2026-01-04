@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 1.11: Change Management & Innovation Culture</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            /* Cardio AI Brand Colors */
+            --cardio-blue: #4FC3F7;
+            --cardio-blue-dark: #2196F3;
+            --cardio-navy: #1E3A5F;
+            --cardio-red: #E85D75;
+            --cardio-red-light: #FFB3C1;
+            
+            /* Supporting Colors */
+            --accent-gold: #F39C12;
+            --success-green: #27AE60;
+            --warning-red: #E74C3C;
+            --text-dark: #212529;
+            --text-light: #6C757D;
+            --bg-light: #F8F9FA;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        
+        /* Top Navigation */
+        .top-nav {
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--cardio-navy);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-link {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .nav-link:hover {
+            background: var(--bg-light);
+            color: var(--cardio-blue-dark);
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-btn {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .dropdown-btn:hover {
+            background: var(--cardio-blue);
+            color: white;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 280px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            padding: 10px 0;
+            top: 45px;
+            right: 0;
+            max-height: 70vh;
+            overflow-y: auto;
+            z-index: 10000;
+        }
+        
+        .dropdown:hover .dropdown-content,
+        .dropdown-content:hover {
+            display: block;
+        }
+        
+        .dropdown-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-left: 3px solid transparent;
+        }
+        
+        .dropdown-item:hover {
+            background: var(--bg-light);
+            border-left-color: var(--cardio-blue);
+        }
+        
+        .dropdown-item-title {
+            font-weight: 600;
+            color: var(--cardio-navy);
+            font-size: 0.9rem;
+            margin-bottom: 3px;
+        }
+        
+        .dropdown-item-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .section-badge {
+            display: inline-block;
+            background: var(--cardio-blue);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            background: var(--cardio-blue-dark);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        /* Slide Container */
+        .slide-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Lecture Header */
+        .lecture-header {
+            background: linear-gradient(135deg, var(--cardio-blue), var(--cardio-blue-dark));
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .lecture-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .lecture-meta {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            align-items: center;
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+        
+        /* Slide Content */
+        .slide {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            flex-grow: 1;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .slide-number {
+            color: var(--cardio-blue-dark);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .slide h2 {
+            color: var(--cardio-navy);
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+            border-bottom: 4px solid var(--cardio-red);
+            padding-bottom: 15px;
+        }
+        
+        .slide h3 {
+            color: var(--cardio-blue-dark);
+            font-size: 1.6rem;
+            margin: 30px 0 20px;
+            font-weight: 600;
+        }
+        
+        .slide p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        
+        .slide ul, .slide ol {
+            margin: 20px 0 20px 30px;
+            line-height: 1.8;
+        }
+        
+        .slide li {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        
+        /* Statistics Boxes */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, var(--cardio-blue), var(--cardio-blue-dark));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+        
+        /* Info Boxes */
+        .info-box {
+            background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+            border-left: 5px solid var(--accent-gold);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .info-box.alert {
+            background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
+            border-left-color: var(--cardio-red);
+        }
+        
+        .info-box.success {
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border-left-color: var(--success-green);
+        }
+        
+        .info-box.change {
+            background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+            border-left-color: var(--cardio-blue-dark);
+        }
+        
+        .info-box h4 {
+            color: var(--cardio-navy);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        /* Change Management Box */
+        .change-box {
+            background: linear-gradient(135deg, var(--cardio-blue), var(--cardio-blue-dark));
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid var(--cardio-red);
+        }
+        
+        .change-box h4 {
+            color: white;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Data Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        table thead {
+            background: linear-gradient(135deg, var(--cardio-navy), var(--cardio-blue-dark));
+            color: white;
+        }
+        
+        table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        table td {
+            padding: 15px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+        
+        table tbody tr:hover {
+            background: var(--bg-light);
+        }
+        
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding: 20px 0;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, var(--cardio-blue), var(--cardio-blue-dark));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 195, 247, 0.4);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            background: #E0E0E0;
+            height: 8px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--cardio-red), var(--cardio-blue));
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        .slide-counter {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+        
+        /* Quote Box */
+        .quote-box {
+            background: var(--bg-light);
+            border-left: 5px solid var(--cardio-red);
+            padding: 25px;
+            margin: 25px 0;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        
+        .quote-author {
+            margin-top: 15px;
+            font-style: normal;
+            font-weight: 600;
+            color: var(--cardio-navy);
+        }
+        
+        /* Resources */
+        .resources {
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .resources h4 {
+            color: var(--cardio-navy);
+            margin-bottom: 15px;
+        }
+        
+        .resource-link {
+            display: inline-block;
+            background: var(--cardio-blue-dark);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 5px 10px 5px 0;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .resource-link:hover {
+            background: var(--cardio-navy);
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .lecture-title { font-size: 1.8rem; }
+            .slide { padding: 30px 20px; }
+            .slide h2 { font-size: 1.6rem; }
+            .stat-grid { grid-template-columns: 1fr; }
+            .navigation { flex-direction: column; gap: 15px; }
+            .nav-btn { width: 100%; }
+            .top-nav { padding: 10px 15px; }
+            .nav-menu { display: none; width: 100%; flex-direction: column; align-items: stretch; }
+            .nav-menu.active { display: flex; }
+            .mobile-menu-toggle { display: block; }
+            .dropdown-content { position: static; box-shadow: none; border: 1px solid #E0E0E0; margin-top: 10px; }
+            .nav-link, .dropdown-btn { width: 100%; text-align: center; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <a href="https://lectures-module1.vercel.app/" class="nav-brand">
+            ❤️ Cardio AI Training
+        </a>
+        
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+        
+        <div class="nav-menu" id="navMenu">
+            <div class="dropdown">
+                <button class="dropdown-btn">📖 Lectures ▼</button>
+                <div class="dropdown-content">
+                    <div class="dropdown-item">
+                        <a href="lecture_1.10_leadership_branded.html" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">Lecture 1.10</div>
+                            <div class="dropdown-item-subtitle">Transformational Leadership</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item" style="background: var(--cardio-blue); color: white; cursor: default;">
+                        <div class="dropdown-item-title">🔄 Lecture 1.11 (Current)</div>
+                        <div class="dropdown-item-subtitle">Change Management & Innovation</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dropdown">
+                <button class="dropdown-btn">📍 Jump to Section ▼</button>
+                <div class="dropdown-content">
+                    <div class="dropdown-item" onclick="jumpToSlide(1)">
+                        <div class="dropdown-item-title">Introduction <span class="section-badge">Slide 1</span></div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(2)">
+                        <div class="dropdown-item-title">Change Fundamentals <span class="section-badge">Slides 2-4</span></div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(5)">
+                        <div class="dropdown-item-title">Kotter's 8 Steps <span class="section-badge">Slides 5-7</span></div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(8)">
+                        <div class="dropdown-item-title">AI Resistance <span class="section-badge">Slides 8-10</span></div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(11)">
+                        <div class="dropdown-item-title">Psychological Safety <span class="section-badge">Slides 11-13</span></div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(14)">
+                        <div class="dropdown-item-title">Early Wins & Scaling <span class="section-badge">Slides 14-17</span></div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(18)">
+                        <div class="dropdown-item-title">Summary <span class="section-badge">Slide 18</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dropdown">
+                <button class="dropdown-btn">📥 Resources ▼</button>
+                <div class="dropdown-content">
+                    <div class="dropdown-item">
+                        <a href="https://hbr.org/2011/12/leading-change-why-transformation-efforts-fail" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">📄 Kotter: Leading Change</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="https://www.prosci.com/methodology/adkar" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">🎯 Prosci ADKAR Model</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="https://www.nejm.org/doi/full/10.1056/NEJMp2033540" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">📊 NEJM: AI Implementation</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="https://hbr.org/2023/05/what-does-it-take-to-build-an-innovation-culture" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">🚀 HBR: Innovation Culture</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/the-organization-blog/psychological-safety-a-meta-analytic-review" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">📝 McKinsey: Psychological Safety</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="https://catalyst.nejm.org/doi/full/10.1056/CAT.20.0035" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">💡 NEJM Catalyst: Innovation</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="https://lectures-module1.vercel.app/" class="nav-link">← All Lectures</a>
+        </div>
+    </nav>
+
+    <div class="slide-container">
+        <!-- Lecture Header -->
+        <div class="lecture-header">
+            <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 20px;">
+                <div>
+                    <h1 class="lecture-title">Change Management & Innovation Culture</h1>
+                    <div class="lecture-meta">
+                        <span>📅 January 29, 2026</span>
+                        <span>⏱️ 85 minutes</span>
+                        <span>📍 Week 4 • Lecture 11</span>
+                        <span>🔄 Change & Innovation</span>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 1.3rem; font-weight: 700; margin-bottom: 8px;">Dr. John Halamka, MD, MS</div>
+                    <div style="font-size: 1rem; opacity: 0.9;">President, Mayo Clinic Platform</div>
+                    <div style="font-size: 0.95rem; opacity: 0.85;">Healthcare Technology & Innovation Leader</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">18</span>
+        </div>
+
+        <!-- Slide 1: Introduction -->
+        <div class="slide active">
+            <div class="slide-number">SLIDE 1 OF 18</div>
+            <h2>Change Management & Innovation Culture</h2>
+            
+            <div style="text-align: center; padding: 40px 0;">
+                <div style="font-size: 3rem; margin-bottom: 30px;">🔄💡🚀</div>
+                <p style="font-size: 1.5rem; color: var(--cardio-navy); font-weight: 600; margin-bottom: 20px;">
+                    From Resistance to Adoption: Managing AI Transformation
+                </p>
+                <p style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 40px;">
+                    Frameworks • Resistance • Safety • Early Wins • Scale
+                </p>
+            </div>
+            
+            <div class="info-box success">
+                <h4>🎯 Learning Objectives</h4>
+                <ul style="margin-left: 20px;">
+                    <li>Apply Kotter's 8-step change process to healthcare AI implementation</li>
+                    <li>Use ADKAR model to guide individual adoption of AI technologies</li>
+                    <li>Identify and address common sources of resistance to AI in healthcare settings</li>
+                    <li>Build psychological safety that enables innovation and honest feedback</li>
+                    <li>Design and celebrate early wins to build momentum for AI adoption</li>
+                    <li>Scale successful AI pilots into enterprise-wide implementations</li>
+                    <li>Measure and sustain innovation culture over time</li>
+                </ul>
+            </div>
+            
+            <div class="quote-box">
+                "Change is hard—especially in healthcare where lives are at stake and traditions run deep. But AI transformation isn't optional anymore. At Mayo Clinic Platform, we've learned that successful change isn't about the technology—it's about the people. You need clear frameworks, relentless communication, psychological safety for experimentation, and celebration of early wins. Get the change management right, and AI adoption follows. Get it wrong, and even the best AI tools sit unused."
+                <div class="quote-author">— Dr. John Halamka, President, Mayo Clinic Platform</div>
+            </div>
+            
+            <div class="info-box change">
+                <h4>🔄 Why Change Management Matters for AI</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>70% of change initiatives fail:</strong> Not due to bad strategy, but poor change management</li>
+                    <li><strong>AI is doubly hard:</strong> Combines technology change + workflow disruption + fear of job loss</li>
+                    <li><strong>Healthcare is resistant:</strong> Hierarchical, traditional, risk-averse → change moves slowly</li>
+                    <li><strong>Proven frameworks work:</strong> Kotter, ADKAR, Lean Change → tested in thousands of organizations</li>
+                    <li><strong>ROI is massive:</strong> Proper change management increases success rate from 30% to 80%+</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 2: Why Change Fails in Healthcare -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 2 OF 18</div>
+            <h2>Why Change Fails in Healthcare</h2>
+            
+            <div class="stat-grid">
+                <div class="stat-box" style="background: linear-gradient(135deg, var(--cardio-red), #C62828);">
+                    <div class="stat-number">70%</div>
+                    <div class="stat-label">Of organizational change initiatives fail</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, var(--cardio-red), #C62828);">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">Of healthcare AI pilots never reach production</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, var(--cardio-red), #C62828);">
+                    <div class="stat-number">3-7 years</div>
+                    <div class="stat-label">Average time to adopt new clinical practice</div>
+                </div>
+            </div>
+            
+            <h3>Common Failure Modes</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Failure Mode</th>
+                        <th>What It Looks Like</th>
+                        <th>Why It Happens</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Technology Push</strong></td>
+                        <td>"We bought this AI tool, now use it!"</td>
+                        <td>No user input, doesn't solve real problem, forced adoption</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Poor Communication</strong></td>
+                        <td>One email announcement, no follow-up</td>
+                        <td>Underestimate need for 7×7 rule (7 messages, 7 channels)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>No Champions</strong></td>
+                        <td>IT implements, clinicians ignore</td>
+                        <td>Lack physician/nurse champions; seen as "IT project" not "clinical improvement"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ignoring Resistance</strong></td>
+                        <td>"Just do it!" mandate from leadership</td>
+                        <td>Don't address fears (job loss, liability, complexity), assume compliance</td>
+                    </tr>
+                    <tr>
+                        <td><strong>No Training</strong></td>
+                        <td>Launch new AI tool with 10-min demo</td>
+                        <td>Assume "intuitive" interface, don't invest in proper training/support</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Declare Victory Too Early</strong></td>
+                        <td>Pilot succeeds, then scale fails</td>
+                        <td>Pilot has champions/resources; scale loses momentum, reverts to old way</td>
+                    </tr>
+                    <tr>
+                        <td><strong>No Metrics</strong></td>
+                        <td>"Trust us, it's better"</td>
+                        <td>Don't measure baseline or track improvement; can't prove value</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="info-box alert">
+                <h4>⚠️ The Healthcare Paradox</h4>
+                <p>Healthcare is <strong>evidence-obsessed</strong> (demand RCTs for every drug) yet <strong>innovation-resistant</strong> (adopt new processes glacially). Why?</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>High stakes:</strong> Errors kill patients → risk-averse culture</li>
+                    <li><strong>Autonomy:</strong> Physicians trained to make independent decisions → resist standardization</li>
+                    <li><strong>Hierarchy:</strong> Command-and-control culture → "do as I say" doesn't work for change</li>
+                    <li><strong>Siloed:</strong> Specialties don't talk → hard to coordinate enterprise-wide change</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 3: Change Management Fundamentals -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 3 OF 18</div>
+            <h2>Change Management Fundamentals</h2>
+            
+            <h3>Change is Both Organizational and Individual</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Level</th>
+                        <th>Focus</th>
+                        <th>Framework</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #E3F2FD;">
+                        <td><strong>Organizational Change</strong></td>
+                        <td>How organization moves from current state → future state</td>
+                        <td><strong>Kotter's 8 Steps:</strong> Create urgency, build coalition, form vision, communicate, enable action, create wins, consolidate, anchor</td>
+                    </tr>
+                    <tr style="background: #FFF9C4;">
+                        <td><strong>Individual Change</strong></td>
+                        <td>How each person adopts new behavior</td>
+                        <td><strong>ADKAR Model:</strong> Awareness, Desire, Knowledge, Ability, Reinforcement</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>The Change Curve (Kübler-Ross adapted for organizations)</h3>
+            <div class="change-box">
+                <h4>📉 The Emotional Journey of Change</h4>
+                <ol style="margin-left: 20px; color: white; line-height: 1.8;">
+                    <li><strong>Denial:</strong> "This AI thing is a fad, it'll go away" → Ignore, continue old way</li>
+                    <li><strong>Anger/Resistance:</strong> "This is stupid, it'll never work, I won't do it" → Actively resist</li>
+                    <li><strong>Bargaining:</strong> "Can I just use AI for some patients?" → Partial adoption</li>
+                    <li><strong>Depression:</strong> "I'll never learn this, I'm too old" → Feel overwhelmed</li>
+                    <li><strong>Experimentation:</strong> "Let me try it once..." → Cautious testing</li>
+                    <li><strong>Decision:</strong> "OK, I see the value" → Commitment to adopt</li>
+                    <li><strong>Integration:</strong> "I can't imagine working without it" → New normal</li>
+                </ol>
+            </div>
+            
+            <h3>Leader's Role in Change</h3>
+            <ul>
+                <li><strong>Shepherd people through the curve:</strong> Meet them where they are (denial? address fears. Experimentation? provide support)</li>
+                <li><strong>Don't skip stages:</strong> Can't jump from denial to integration; must work through resistance</li>
+                <li><strong>Expect regression:</strong> People cycle back to earlier stages when stressed or when change accelerates</li>
+                <li><strong>Celebrate progress:</strong> When someone moves from resistance to experimentation, that's a win!</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: Resistance as Data -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 4 OF 18</div>
+            <h2>Resistance is Data, Not Defiance</h2>
+            
+            <div class="info-box change">
+                <h4>🔍 Reframe Resistance</h4>
+                <p><strong>Old mindset:</strong> "Dr. Smith is resistant to AI—he's a dinosaur, ignore him."</p>
+                <p style="margin-top: 10px;"><strong>New mindset:</strong> "Dr. Smith is resistant—what legitimate concerns does he have that we haven't addressed?"</p>
+                <p style="margin-top: 10px; font-weight: 600;">Resistance often signals:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Unmet need ("This AI doesn't fit my workflow")</li>
+                    <li>Lack of knowledge ("I don't understand how it works")</li>
+                    <li>Legitimate risk ("What if it makes an error and I miss it?")</li>
+                    <li>Poor communication ("No one asked me what I needed")</li>
+                </ul>
+            </div>
+            
+            <h3>Common Sources of AI Resistance in Healthcare</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Stakeholder</th>
+                        <th>Resistance Source</th>
+                        <th>What They're Really Saying</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Physicians</strong></td>
+                        <td>"AI will replace me"</td>
+                        <td>"I've spent 15 years mastering diagnosis—is my expertise obsolete?"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nurses</strong></td>
+                        <td>"More clicks, less patient time"</td>
+                        <td>"I'm already drowning in EHR documentation—AI adds burden without clear benefit"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Radiologists</strong></td>
+                        <td>"AI isn't accurate enough"</td>
+                        <td>"I'm liable if AI misses cancer—I can't trust black box algorithms"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>IT/Informatics</strong></td>
+                        <td>"Integration nightmare"</td>
+                        <td>"AI vendors promise easy integration but it's custom code every time"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Leadership</strong></td>
+                        <td>"Unproven ROI"</td>
+                        <td>"AI pilots cost millions—where's the business case?"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Patients</strong></td>
+                        <td>"I want a human doctor"</td>
+                        <td>"Will AI make my care impersonal? What about privacy?"</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>How to Address Resistance</h3>
+            <ul>
+                <li><strong>Listen first:</strong> Understand root cause before countering</li>
+                <li><strong>Validate concerns:</strong> "You're right, AI integration IS hard" (don't dismiss)</li>
+                <li><strong>Address with evidence:</strong> "Here's data from 3 hospitals showing AI reduced diagnostic errors by 20%"</li>
+                <li><strong>Involve resisters:</strong> "Help us design the workflow so it works for you"</li>
+                <li><strong>Pilot with skeptics:</strong> "Try it for 3 months, then decide"</li>
+            </ul>
+        </div>
+
+        <!-- Slide 5: Kotter's 8-Step Process Overview -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 5 OF 18</div>
+            <h2>Kotter's 8-Step Change Process: Overview</h2>
+            
+            <div class="change-box">
+                <h4>🔄 Why Kotter?</h4>
+                <p style="color: white; line-height: 1.8;">John Kotter's 8-step model (Harvard Business School) is the most validated change framework. Based on studying 100+ organizations, it identifies why most fail and what successful changers do differently. <strong>Proven to increase success rate from 30% to 70%+.</strong></p>
+            </div>
+            
+            <h3>The 8 Steps</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Step</th>
+                        <th>Purpose</th>
+                        <th>AI Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>1. Create Urgency</strong></td>
+                        <td>Make case for change NOW</td>
+                        <td>"Our sepsis mortality is 25% vs national 18%—AI can help"</td>
+                    </tr>
+                    <tr style="background: #FFF3E0;">
+                        <td><strong>2. Build Guiding Coalition</strong></td>
+                        <td>Assemble powerful change team</td>
+                        <td>CMO + CNO + 5 physician champions + IT + patient rep</td>
+                    </tr>
+                    <tr style="background: #FFF9C4;">
+                        <td><strong>3. Form Strategic Vision</strong></td>
+                        <td>Picture of AI-enabled future</td>
+                        <td>"Best sepsis outcomes in nation via AI early warning"</td>
+                    </tr>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>4. Enlist Volunteer Army</strong></td>
+                        <td>Get broad buy-in</td>
+                        <td>100+ clinicians attend town halls, 30 join pilot team</td>
+                    </tr>
+                    <tr style="background: #E3F2FD;">
+                        <td><strong>5. Enable Action</strong></td>
+                        <td>Remove barriers</td>
+                        <td>Integrate AI into EHR, provide training, add staff time</td>
+                    </tr>
+                    <tr style="background: #F3E5F5;">
+                        <td><strong>6. Generate Short-Term Wins</strong></td>
+                        <td>Prove it works (6-12 months)</td>
+                        <td>"Mortality dropped 25%→20% in 6 months!"</td>
+                    </tr>
+                    <tr style="background: #E0F2F1;">
+                        <td><strong>7. Sustain Acceleration</strong></td>
+                        <td>Keep pushing, don't stop</td>
+                        <td>Expand to more units, add pneumonia AI, train new staff</td>
+                    </tr>
+                    <tr style="background: #E8EAF6;">
+                        <td><strong>8. Institute Change</strong></td>
+                        <td>Make it stick in culture</td>
+                        <td>"We're an AI-enabled hospital" - part of identity, onboarding, KPIs</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="info-box alert">
+                <h4>⚠️ Don't Skip Steps!</h4>
+                <p>Most failures occur from skipping steps—especially #1 (urgency), #4 (enlist army), #6 (early wins). Each step builds on previous ones. You can't jump to step 5 without steps 1-4.</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Kotter Steps 1-4 (Setup) -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 6 OF 18</div>
+            <h2>Kotter Steps 1-4: Setting Up for Success</h2>
+            
+            <h3>Step 1: Create Urgency</h3>
+            <div class="info-box change">
+                <h4>🚨 Build the Burning Platform</h4>
+                <p><strong>Goal:</strong> 75% of management convinced change is necessary</p>
+                <p style="margin-top: 10px;"><strong>How:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Data:</strong> "Our HF readmissions: 24% vs top quartile: 12%"</li>
+                    <li><strong>Stories:</strong> "Mrs. Jones died from sepsis we could have caught 6 hours earlier"</li>
+                    <li><strong>Competition:</strong> "Cleveland Clinic deployed AI-ECG, detecting LVSD 4 years early"</li>
+                    <li><strong>Regulation:</strong> "CMS will penalize HF readmissions—we lose $2M/year"</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>Pitfall:</strong> Underestimating complacency. People think "we're doing fine" until you show data.</p>
+            </div>
+            
+            <h3>Step 2: Build Guiding Coalition</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Who to Include</th>
+                        <th>Why</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Formal Power</strong><br>(CMO, CNO, CFO)</td>
+                        <td>Can allocate resources, remove barriers, make decisions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Expertise</strong><br>(Informaticist, Data Scientist)</td>
+                        <td>Know what's technically possible, avoid naive mistakes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Credibility</strong><br>(Respected physicians/nurses)</td>
+                        <td>Peers listen to them; "if Dr. Johnson says it works, I'll try it"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Leadership</strong><br>(Strong project manager)</td>
+                        <td>Organize meetings, track action items, maintain momentum</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Step 3: Form Strategic Vision</h3>
+            <ul>
+                <li><strong>Vision:</strong> "Within 3 years, be top-decile hospital for AI-enabled clinical decision support"</li>
+                <li><strong>Strategy:</strong> (1) Sepsis AI 2024, (2) Stroke AI 2025, (3) Heart failure AI 2026</li>
+                <li><strong>Test:</strong> Can you explain vision in <5 minutes? Do people understand and remember it?</li>
+            </ul>
+            
+            <h3>Step 4: Enlist Volunteer Army</h3>
+            <ul>
+                <li><strong>Goal:</strong> Get 10-20% of employees actively engaged (not just aware, but participating)</li>
+                <li><strong>How:</strong> Town halls, unit meetings, one-on-ones, email campaigns—communicate vision 7×7</li>
+                <li><strong>Sign:</strong> Clinicians volunteering for pilot, offering suggestions, asking "How can I help?"</li>
+            </ul>
+        </div>
+
+        <!-- Slide 7: Kotter Steps 5-8 (Execution) -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 7 OF 18</div>
+            <h2>Kotter Steps 5-8: Executing and Sustaining Change</h2>
+            
+            <h3>Step 5: Enable Action by Removing Barriers</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Barrier</th>
+                        <th>How to Remove</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Technical</strong><br>("AI doesn't integrate with our EHR")</td>
+                        <td>• Invest in API/FHIR integration<br>• Work with vendor on custom connector<br>• Accept workaround (standalone app initially)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Skills</strong><br>("I don't know how to use AI")</td>
+                        <td>• Comprehensive training program<br>• Super-users on each unit<br>• 24/7 help desk</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Process</strong><br>("Our workflow doesn't accommodate AI")</td>
+                        <td>• Redesign workflow WITH frontline staff<br>• Pilot new workflow before scaling</td>
+                    </tr>
+                    <tr>
+                        <td><strong>People</strong><br>("My manager is blocking AI adoption")</td>
+                        <td>• Coach/train manager<br>• If resistant, may need to transition them out</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Step 6: Generate Short-Term Wins (6-12 Months)</h3>
+            <div class="info-box success">
+                <h4>✓ Why Wins Matter</h4>
+                <p>Early wins prove change is working, build credibility, reward change agents, undermine cynics, keep leadership engaged.</p>
+                <p style="margin-top: 10px;"><strong>Characteristics of good wins:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Visible:</strong> Everyone can see the improvement</li>
+                    <li><strong>Unambiguous:</strong> Clearly due to AI, not confounded</li>
+                    <li><strong>Related to vision:</strong> Sepsis AI reduces sepsis mortality (not just "nice to have")</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>Example wins:</strong> "Sepsis mortality 25%→20% in pilot unit" or "AI flagged 50 LVSDs missed by standard echo reads"</p>
+            </div>
+            
+            <h3>Step 7: Sustain Acceleration</h3>
+            <ul>
+                <li><strong>Don't declare victory prematurely:</strong> One successful pilot ≠ enterprise transformation</li>
+                <li><strong>Use credibility from wins to tackle harder problems:</strong> Sepsis worked → now add stroke, HF, AKI</li>
+                <li><strong>Hire/promote change agents:</strong> Reward those who drove adoption</li>
+                <li><strong>Refresh coalition:</strong> Add new people, keep energy high</li>
+            </ul>
+            
+            <h3>Step 8: Institute Change in Culture</h3>
+            <ul>
+                <li><strong>Goal:</strong> AI becomes "the way we do things here," not a special project</li>
+                <li><strong>How:</strong> Onboarding includes AI training; performance metrics include AI utilization; "AI-enabled care" in mission statement</li>
+                <li><strong>Test:</strong> If champion leaves, does AI adoption continue? If yes, it's institutionalized.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 8: ADKAR Model for Individual Change -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 8 OF 18</div>
+            <h2>ADKAR Model: Individual Change</h2>
+            
+            <div class="change-box">
+                <h4>🎯 Kotter = Organizational, ADKAR = Individual</h4>
+                <p style="color: white; line-height: 1.8;">While Kotter addresses organizational change, ADKAR (Prosci) focuses on individual adoption. <strong>Change only succeeds if individuals change.</strong> Each person must progress through 5 sequential stages.</p>
+            </div>
+            
+            <h3>The ADKAR Model</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Stage</th>
+                        <th>Question</th>
+                        <th>AI Example</th>
+                        <th>How to Build It</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Awareness</strong></td>
+                        <td>Why change?</td>
+                        <td>"I understand sepsis AI will reduce mortality"</td>
+                        <td>• Share data on current problem<br>• Stories of harm from delayed detection<br>• Vision of AI-enabled future</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Desire</strong></td>
+                        <td>What's in it for me?</td>
+                        <td>"I WANT to use AI because it'll save my patients"</td>
+                        <td>• Address fears (job security)<br>• Highlight benefits (less cognitive load)<br>• Involve in design</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Knowledge</strong></td>
+                        <td>How do I change?</td>
+                        <td>"I know how to interpret AI sepsis alerts"</td>
+                        <td>• Training program (online + hands-on)<br>• Job aids (quick reference cards)<br>• Examples/case studies</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ability</strong></td>
+                        <td>Can I do it?</td>
+                        <td>"I successfully used AI to catch 3 sepsis cases this week"</td>
+                        <td>• Practice in simulation<br>• Coaching from super-users<br>• Time to build proficiency</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reinforcement</strong></td>
+                        <td>Will it stick?</td>
+                        <td>"I can't imagine practicing without AI now"</td>
+                        <td>• Celebrate successes<br>• Monitor compliance<br>• Make old way impossible (sunset old system)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Using ADKAR to Diagnose Individual Resistance</h3>
+            <div class="info-box change">
+                <h4>🔍 Where is the Person Stuck?</h4>
+                <p><strong>Scenario:</strong> Dr. Martinez isn't using sepsis AI despite training.</p>
+                <p style="margin-top: 10px;"><strong>Diagnosis process:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Test Awareness:</strong> "Do you know why we implemented AI?" → "Yes, to reduce sepsis mortality" ✓</li>
+                    <li><strong>Test Desire:</strong> "Do you want to use it?" → "Honestly, no. I don't think it's accurate" ✗ <strong>STUCK HERE</strong></li>
+                    <li><strong>Solution:</strong> Address Desire gap. Show Dr. Martinez validation data (95% sensitivity). Involve him in reviewing AI alerts to build trust. His resistance isn't knowledge—it's trust/belief.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 9: Overcoming AI-Specific Resistance -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 9 OF 18</div>
+            <h2>Overcoming AI-Specific Resistance</h2>
+            
+            <h3>The 5 Categories of AI Resistance</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Resistance Type</th>
+                        <th>Manifestation</th>
+                        <th>How to Address</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>1. Job Security Fears</strong></td>
+                        <td>"AI will replace me / make me obsolete"</td>
+                        <td>• Reframe: "AI augments, not replaces"<br>• Data: radiologists who use AI are MORE valuable<br>• Reskill: train for AI-augmented roles<br>• Transparency: "No layoffs from AI" policy</td>
+                    </tr>
+                    <tr style="background: #FFF3E0;">
+                        <td><strong>2. Trust / Black Box</strong></td>
+                        <td>"I don't understand how AI works / can't trust black box"</td>
+                        <td>• Explainability: show what features AI uses<br>• Validation: share performance data<br>• Human-in-loop: AI suggests, human decides<br>• Pilot: "Try for 3 months, then judge"</td>
+                    </tr>
+                    <tr style="background: #FFF9C4;">
+                        <td><strong>3. Liability Concerns</strong></td>
+                        <td>"If AI makes error, am I liable?"</td>
+                        <td>• Legal clarity: work with risk management<br>• Documentation: "Reviewed AI recommendation, agree/disagree because..."<br>• Insurance: ensure malpractice covers AI-assisted care</td>
+                    </tr>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>4. Workflow Disruption</strong></td>
+                        <td>"AI adds clicks / slows me down"</td>
+                        <td>• Co-design: involve users in workflow design<br>• Integration: embed in EHR, don't create separate app<br>• Efficiency gains: show time saved (e.g., AI pre-reads echo→radiologist reviews faster)</td>
+                    </tr>
+                    <tr style="background: #E3F2FD;">
+                        <td><strong>5. Equity / Bias Concerns</strong></td>
+                        <td>"AI will worsen disparities / has racial bias"</td>
+                        <td>• Transparency: report bias audits<br>• Monitoring: stratify AI performance by race/gender/SES<br>• Mitigation: retrain on diverse data, adjust thresholds<br>• Governance: AI ethics committee with community input</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Mayo Clinic Platform Example: Addressing Resistance</h3>
+            <div class="info-box success">
+                <h4>✓ Case Study: AI-Powered ECG Interpretation</h4>
+                <p><strong>Resistance encountered:</strong> Cardiologists worried AI would miss subtle findings, didn't trust algorithm.</p>
+                <p style="margin-top: 10px;"><strong>How Mayo addressed it:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Transparency:</strong> Published validation study in Nature (Dr. Halamka co-author) showing AI detected LVSD with 85% sensitivity, 88% specificity</li>
+                    <li><strong>Pilot with skeptics:</strong> Invited 5 most skeptical cardiologists to pilot; they became champions after seeing AI catch cases they'd missed</li>
+                    <li><strong>Human-in-loop:</strong> AI flags, cardiologist reviews and makes final call—maintains physician autonomy</li>
+                    <li><strong>Continuous monitoring:</strong> Track AI performance monthly; if accuracy drops, investigate and retrain</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>Result:</strong> 90% cardiologist adoption within 18 months; detected 1,000+ cases of previously undiagnosed LVSD</p>
+            </div>
+        </div>
+
+        <!-- Slide 10: Change Readiness Assessment -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 10 OF 18</div>
+            <h2>Change Readiness Assessment</h2>
+            
+            <h3>Before Launching AI Initiative, Assess Readiness</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dimension</th>
+                        <th>Assessment Questions</th>
+                        <th>Red Flags</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Leadership Commitment</strong></td>
+                        <td>• Is C-suite actively championing AI?<br>• Will they allocate budget, time, political capital?</td>
+                        <td>• CEO says "AI is nice to have"<br>• No dedicated AI budget</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Urgency</strong></td>
+                        <td>• Do stakeholders believe change is necessary?<br>• Is there burning platform?</td>
+                        <td>• "We're doing fine, why change?"<br>• No data showing problem</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Champions</strong></td>
+                        <td>• Are there 5-10 physician/nurse champions?<br>• Do they have credibility with peers?</td>
+                        <td>• Only IT staff championing<br>• Champions are low-credibility</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Resources</strong></td>
+                        <td>• Is there budget for AI tool, integration, training?<br>• Can we backfill clinical time for training?</td>
+                        <td>• "Do AI project with existing resources"<br>• No training budget</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Change Capacity</strong></td>
+                        <td>• How many other changes are underway?<br>• Do people have bandwidth for AI?</td>
+                        <td>• Simultaneously implementing new EHR, new building, new service line<br>• Change fatigue</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Culture</strong></td>
+                        <td>• Is there psychological safety to experiment?<br>• Is failure punished or learned from?</td>
+                        <td>• Blame culture<br>• "We've never done it that way"</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Readiness Score Interpretation</h3>
+            <div class="stat-grid">
+                <div class="stat-box" style="background: linear-gradient(135deg, var(--success-green), #27AE60);">
+                    <div class="stat-number">High</div>
+                    <div class="stat-label">5-6 dimensions green → Proceed with AI implementation</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, var(--accent-gold), #F39C12);">
+                    <div class="stat-number">Medium</div>
+                    <div class="stat-label">3-4 dimensions green → Address gaps before scaling</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, var(--cardio-red), #C62828);">
+                    <div class="stat-number">Low</div>
+                    <div class="stat-label">0-2 dimensions green → Build readiness before starting AI</div>
+                </div>
+            </div>
+            
+            <div class="info-box alert">
+                <h4>⚠️ Don't Proceed if Not Ready</h4>
+                <p>Launching AI when organization isn't ready wastes money, burns credibility, and creates "AI graveyard" of failed pilots. <strong>Better to delay 6 months and build readiness than rush and fail.</strong></p>
+            </div>
+        </div>
+
+        <!-- Slide 11: Psychological Safety - Foundation -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 11 OF 18</div>
+            <h2>Psychological Safety: The Foundation of Innovation</h2>
+            
+            <div class="change-box">
+                <h4>🛡️ Why Psychological Safety Matters for AI</h4>
+                <p style="color: white; line-height: 1.8;">AI implementation requires experimentation, which means failures. Without psychological safety, people hide failures, don't report AI errors, don't suggest improvements. <strong>Innovation dies in fear-based cultures.</strong></p>
+            </div>
+            
+            <h3>Amy Edmondson's Definition</h3>
+            <div class="info-box success">
+                <h4>✓ Psychological Safety (Harvard Business School)</h4>
+                <p><strong>Definition:</strong> A shared belief that the team is safe for interpersonal risk-taking. People feel able to speak up with ideas, questions, concerns, or mistakes without fear of punishment or humiliation.</p>
+                <p style="margin-top: 10px;"><strong>Key Research Findings:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Teams with high safety report MORE errors (because they actually report them)</li>
+                    <li>Safety + accountability = <strong>learning zone</strong> (high performance, innovation)</li>
+                    <li>Safety without accountability = <strong>comfort zone</strong> (low performance, no standards)</li>
+                    <li>Accountability without safety = <strong>anxiety zone</strong> (stress, hiding mistakes)</li>
+                    <li>Google Project Aristotle: Safety was #1 predictor of team effectiveness</li>
+                </ul>
+            </div>
+            
+            <h3>The 2x2 Matrix</h3>
+            <table style="text-align: center;">
+                <thead>
+                    <tr>
+                        <th>Accountability</th>
+                        <th>Low Safety</th>
+                        <th>High Safety</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>High</strong></td>
+                        <td style="background: #FFCDD2;"><strong>Anxiety Zone</strong><br>Stress, fear, hiding mistakes<br>→ Innovation suppressed</td>
+                        <td style="background: #C8E6C9;"><strong>Learning Zone</strong><br>High performance, innovation<br>→ AI thrives here</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Low</strong></td>
+                        <td style="background: #FFEBEE;"><strong>Apathy Zone</strong><br>Low performance, no one cares<br>→ AI ignored</td>
+                        <td style="background: #FFF9C4;"><strong>Comfort Zone</strong><br>Nice but no standards<br>→ AI adoption optional</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Healthcare's Challenge: High Accountability, Often Low Safety</h3>
+            <ul>
+                <li><strong>High stakes:</strong> Errors kill → natural fear</li>
+                <li><strong>Hierarchy:</strong> Attending yells at resident → residents stop speaking up</li>
+                <li><strong>Blame culture:</strong> "Who's fault?" vs "What system failed?"</li>
+                <li><strong>Result:</strong> Anxiety zone → people hide AI errors, don't experiment, play it safe</li>
+            </ul>
+        </div>
+
+        <!-- Slide 12: Building Psychological Safety -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 12 OF 18</div>
+            <h2>Building Psychological Safety for AI Innovation</h2>
+            
+            <h3>Leader Behaviors That Build Safety</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Behavior</th>
+                        <th>What It Sounds Like</th>
+                        <th>Impact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Frame Work as Learning</strong></td>
+                        <td>"We're in uncharted territory with AI. We'll make mistakes and learn from them."</td>
+                        <td>Sets expectation that failure is part of innovation, not incompetence</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Acknowledge Own Fallibility</strong></td>
+                        <td>"I don't have all the answers. I need your input on how to make AI work."</td>
+                        <td>Models vulnerability → invites others to speak up without fear</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Model Curiosity</strong></td>
+                        <td>"Why do you think the AI gave that recommendation? What did we learn?"</td>
+                        <td>Asks questions vs assigns blame → encourages exploration</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Respond Productively to Bad News</strong></td>
+                        <td>"Thank you for flagging this AI error early so we can fix it."</td>
+                        <td>Rewards transparency → people report problems instead of hiding them</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ask for Input</strong></td>
+                        <td>"What would make this AI tool work better for your workflow?"</td>
+                        <td>Signals that opinions matter → people contribute ideas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sanction Clear Violations</strong></td>
+                        <td>Distinguish honest mistakes from recklessness. Console/coach mistakes; punish violations.</td>
+                        <td>Safety ≠ no accountability. Can have both.</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>The Just Culture Model (David Marx)</h3>
+            <div class="info-box change">
+                <h4>⚖️ Balancing Safety and Accountability</h4>
+                <p>Healthcare needs accountability (patients' lives at stake) AND safety (people must report errors). Just Culture distinguishes:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Human Error:</strong> Inadvertent mistake (AI recommended wrong drug due to data entry error) → <strong>Console</strong> the person, fix the system</li>
+                    <li><strong>At-Risk Behavior:</strong> Shortcuts, drift from protocol (skipped AI check because "too busy") → <strong>Coach</strong> the person, understand why they took shortcut</li>
+                    <li><strong>Reckless Behavior:</strong> Conscious disregard of risk (ignored AI sepsis alert, didn't evaluate patient) → <strong>Punish</strong> with disciplinary action</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>Result:</strong> 10× increase in error reporting → systemic fixes → 30-50% reduction in preventable harm</p>
+            </div>
+        </div>
+
+        <!-- Slide 13: Measuring Psychological Safety -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 13 OF 18</div>
+            <h2>Measuring Psychological Safety</h2>
+            
+            <h3>Edmondson's 7-Item Psychological Safety Survey</h3>
+            <div class="info-box change">
+                <h4>📊 Standard Instrument (1-7 scale: Strongly Disagree to Strongly Agree)</h4>
+                <ol style="margin-left: 20px; margin-top: 10px; line-height: 1.8;">
+                    <li>If you make a mistake on this team, it is often held against you (reverse scored)</li>
+                    <li>Members of this team are able to bring up problems and tough issues</li>
+                    <li>People on this team sometimes reject others for being different (reverse scored)</li>
+                    <li>It is safe to take a risk on this team</li>
+                    <li>It is difficult to ask other members of this team for help (reverse scored)</li>
+                    <li>No one on this team would deliberately act in a way that undermines my efforts</li>
+                    <li>Working with members of this team, my unique skills and talents are valued and utilized</li>
+                </ol>
+                <p style="margin-top: 10px;"><strong>Scoring:</strong> Average score ≥5.0/7.0 = high safety; <4.0 = low safety, needs intervention</p>
+            </div>
+            
+            <h3>Behavioral Indicators of Safety (Qualitative)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>High Safety</th>
+                        <th>Low Safety</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>• People speak up in meetings, challenge ideas<br>• Errors reported promptly<br>• "I don't know" is acceptable<br>• Disagreement is constructive<br>• New ideas are welcomed<br>• Failures are discussed openly</td>
+                        <td>• Silence in meetings, no questions<br>• Errors hidden or blamed on others<br>• Pretend to know when they don't<br>• Avoid conflict, go along to get along<br>• "We've always done it this way"<br>• Failures are covered up</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>AI-Specific Safety Indicators</h3>
+            <ul>
+                <li><strong>People report AI errors:</strong> "AI recommended wrong diagnosis" → discussed in M&M, leads to algorithm improvement</li>
+                <li><strong>People suggest AI improvements:</strong> "AI alert comes too late in sepsis progression; can we trigger earlier?"</li>
+                <li><strong>People admit uncertainty about AI:</strong> "I don't understand why AI gave that recommendation; can you explain?"</li>
+                <li><strong>Leadership models AI learning:</strong> CMO: "I used AI wrong this week; here's what I learned"</li>
+            </ul>
+            
+            <div class="info-box success">
+                <h4>✓ Mayo Clinic Platform Approach</h4>
+                <p>Conducts quarterly psychological safety surveys for all AI implementation teams. Teams scoring <4.0 receive mandatory coaching on building safety. <strong>Result:</strong> Average safety score increased from 4.2 → 5.8 over 2 years; AI error reporting up 300%; AI adoption accelerated.</p>
+            </div>
+        </div>
+
+        <!-- Slide 14: Celebrating Early Wins -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 14 OF 18</div>
+            <h2>Celebrating Early Wins</h2>
+            
+            <div class="change-box">
+                <h4>🎉 Why Early Wins Are Critical (Kotter Step 6)</h4>
+                <p style="color: white; line-height: 1.8;">Without visible success within 6-12 months, momentum dies. Early wins prove AI works, reward change agents, undermine cynics, keep leadership engaged, build confidence. <strong>Plan for wins; don't leave to chance.</strong></p>
+            </div>
+            
+            <h3>Characteristics of Good Early Wins</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Characteristic</th>
+                        <th>Why It Matters</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Visible</strong></td>
+                        <td>Everyone can see improvement, not just data geeks</td>
+                        <td>"Sepsis mortality dashboard in cafeteria: 25%→18%" (vs buried in report)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Unambiguous</strong></td>
+                        <td>Clearly due to AI, not confounded by other changes</td>
+                        <td>Pilot 1 unit with AI, compare to control unit without AI</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Timely</strong></td>
+                        <td>Occurs within 6-12 months, while energy is high</td>
+                        <td>Quick pilot vs 3-year "boil the ocean" approach</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Related to Vision</strong></td>
+                        <td>Win advances strategic vision, not tangential</td>
+                        <td>If vision is "best sepsis outcomes," win should be sepsis-related (not random AI project)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Meaningful</strong></td>
+                        <td>Win matters to frontline staff, not just executives</td>
+                        <td>Nurses: "AI gave me 2 hours back/shift for patient care" (vs "saved $50K")</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Types of AI Early Wins</h3>
+            <div class="info-box success">
+                <h4>✓ Clinical Outcome Win</h4>
+                <p><strong>Example:</strong> Stanford AI-ECG pilot (100 patients, 6 months)</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Result:</strong> AI detected 15 cases of LVSD that were missed by standard echo interpretation</li>
+                    <li><strong>Impact:</strong> 15 patients started on ACE-I/beta-blocker → prevented HF progression</li>
+                    <li><strong>Celebration:</strong> Featured 3 patient stories in grand rounds; cardiologists championed expansion</li>
+                </ul>
+            </div>
+            
+            <div class="info-box success">
+                <h4>✓ Efficiency Win</h4>
+                <p><strong>Example:</strong> UCSF AI-powered radiology triage (3-month pilot)</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Result:</strong> AI triaged head CTs for stroke; critical scans flagged in <5 minutes (vs 2-hour average)</li>
+                    <li><strong>Impact:</strong> Door-to-treatment time for stroke reduced by 45 minutes → better outcomes</li>
+                    <li><strong>Celebration:</strong> ER physicians and radiologists jointly presented at hospital board; AI expanded to all imaging</li>
+                </ul>
+            </div>
+            
+            <div class="info-box success">
+                <h4>✓ User Satisfaction Win</h4>
+                <p><strong>Example:</strong> Cleveland Clinic AI-powered EHR documentation (50 physicians, 6 months)</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Result:</strong> AI ambient scribe reduced documentation time from 2 hours/day → 30 minutes/day</li>
+                    <li><strong>Impact:</strong> Physicians could see 2 more patients/day OR go home on time</li>
+                    <li><strong>Celebration:</strong> Physicians volunteered to be champions for enterprise rollout; waiting list of 500+ physicians</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 15: How to Celebrate Wins Effectively -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 15 OF 18</div>
+            <h2>How to Celebrate Wins Effectively</h2>
+            
+            <h3>Multi-Channel Win Communication (Remember 7×7)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Channel</th>
+                        <th>Action</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Town Halls</strong></td>
+                        <td>CEO/CMO presents win with enthusiasm</td>
+                        <td>"AI sepsis program reduced mortality 30%—let's hear from the team"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Department Meetings</strong></td>
+                        <td>Unit-specific wins shared locally</td>
+                        <td>"Our ICU was pilot unit—your work saved 5 lives this quarter"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Email/Newsletter</strong></td>
+                        <td>Write-up with data + photos</td>
+                        <td>"AI Win of the Month" feature with team photo, metrics, quotes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Intranet/Posters</strong></td>
+                        <td>Visual dashboard of wins</td>
+                        <td>Cafeteria poster: "AI Wins: 147 lives saved, 2,340 hours saved, 98% user satisfaction"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Stories</strong></td>
+                        <td>Patient/provider testimonials</td>
+                        <td>Video of patient: "AI caught my sepsis 6 hours earlier—I'm alive because of it"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Awards/Recognition</strong></td>
+                        <td>Formal recognition for team</td>
+                        <td>"AI Innovation Award" at annual gala; team members get bonus/promotion</td>
+                    </tr>
+                    <tr>
+                        <td><strong>External PR</strong></td>
+                        <td>Press release, conference presentation</td>
+                        <td>Present at AHA Scientific Sessions; featured in local news</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Who to Celebrate</h3>
+            <ul>
+                <li><strong>Change agents:</strong> Physicians/nurses who championed AI, spent extra time training peers</li>
+                <li><strong>Technical team:</strong> Data scientists, IT who built/integrated AI</li>
+                <li><strong>Leadership:</strong> CMO/CNO who allocated resources, removed barriers</li>
+                <li><strong>Patients:</strong> Patients who benefited (with permission)</li>
+                <li><strong>Early adopters:</strong> First 20 users who took risk before AI was proven</li>
+            </ul>
+            
+            <h3>Celebration Best Practices</h3>
+            <div class="info-box change">
+                <h4>🎯 Do's and Don'ts</h4>
+                <p><strong>DO:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Be specific with data: "30% reduction" not "improved"</li>
+                    <li>Credit the team, not just leadership</li>
+                    <li>Tell stories (patient saved) not just stats</li>
+                    <li>Celebrate publicly and quickly (within days of win)</li>
+                    <li>Connect win to vision: "This proves our vision of AI-enabled care works"</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>DON'T:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Declare victory prematurely: "One pilot success ≠ enterprise transformation"</li>
+                    <li>Fabricate wins: Must be real, measurable improvement</li>
+                    <li>Only celebrate big wins: Small wins matter too (positive user feedback, first AI-detected case)</li>
+                    <li>Celebrate once and move on: Repeat celebrations 7 times through 7 channels</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 16: Scaling Success -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 16 OF 18</div>
+            <h2>Scaling AI Success from Pilot to Enterprise</h2>
+            
+            <div class="change-box">
+                <h4>🚀 The Scale-Up Challenge</h4>
+                <p style="color: white; line-height: 1.8;">85% of AI pilots never reach production. Why? Pilots succeed because they have champions, resources, attention. Scaling means losing these advantages while facing new challenges (more users, more complexity, less control). <strong>Scaling requires different strategy than piloting.</strong></p>
+            </div>
+            
+            <h3>Pilot vs Scale: Key Differences</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dimension</th>
+                        <th>Pilot</th>
+                        <th>Enterprise Scale</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Users</strong></td>
+                        <td>20-50 early adopters (selected for enthusiasm)</td>
+                        <td>500-5,000 all users (includes skeptics, resisters)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Support</strong></td>
+                        <td>Dedicated team; champion on-site daily</td>
+                        <td>Distributed support; rely on super-users + help desk</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Customization</strong></td>
+                        <td>Can customize for pilot unit</td>
+                        <td>Must standardize across departments (or complexity explodes)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Failure</strong></td>
+                        <td>Pilot failure = learn and iterate</td>
+                        <td>Scale failure = $10M wasted, reputational damage, cynicism</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Integration</strong></td>
+                        <td>Often standalone or workaround</td>
+                        <td>Must integrate with EHR, billing, other systems</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>The 6-Step Scale-Up Process</h3>
+            <ol style="font-size: 1.05rem; line-height: 1.8;">
+                <li><strong>Validate Pilot Results:</strong> Ensure pilot success wasn't fluke. Repeat in 2nd unit; confirm results hold.</li>
+                
+                <li><strong>Standardize the Model:</strong> What worked in pilot? Codify into playbook (workflow, training, support, metrics). What was pilot-specific? Strip out customizations that won't scale.</li>
+                
+                <li><strong>Build Scalable Infrastructure:</strong> Can't have champion on every unit. Create: (a) Super-user network (1 per 20 users), (b) 24/7 help desk, (c) Online training modules, (d) Automated monitoring dashboards</li>
+                
+                <li><strong>Staged Rollout (not big bang):</strong> Don't go from 1 unit to 50 units overnight. Rollout in waves:
+                    <ul>
+                        <li>Wave 1: 3-5 "early majority" units (3 months)</li>
+                        <li>Wave 2: 10-15 "middle majority" units (6 months)</li>
+                        <li>Wave 3: Remaining "late majority" units (12 months)</li>
+                        <li>Learn from each wave before scaling next</li>
+                    </ul>
+                </li>
+                
+                <li><strong>Continuous Monitoring & Iteration:</strong> Track metrics by unit: adoption rate, user satisfaction, clinical outcomes. If unit struggles, provide extra support. If new issue emerges, address before next wave.</li>
+                
+                <li><strong>Sunset Old System (Make Change Irreversible):</strong> Eventually, turn off old system. Can't let people revert to old way "just this once." Example: Once AI sepsis deployed enterprise-wide, turn off old sepsis alert system.</li>
+            </ol>
+        </div>
+
+        <!-- Slide 17: Mayo Clinic Platform Case Study -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 17 OF 18</div>
+            <h2>Mayo Clinic Platform: Enterprise AI Scale-Up</h2>
+            
+            <h3>Case Study: AI-Powered Clinical Decision Support at Scale</h3>
+            <div class="info-box success">
+                <h4>✓ Background</h4>
+                <p><strong>Challenge:</strong> Mayo Clinic has 70,000 employees, 3 campuses (Rochester, Arizona, Florida), 200+ community sites. Goal: Deploy AI-powered clinical decision support (sepsis, AKI, deterioration index) across entire enterprise.</p>
+                <p style="margin-top: 10px;"><strong>Dr. Halamka's approach:</strong> "We can't custom-build AI for every site. Mayo Clinic Platform creates generalizable AI models, robust implementation playbooks, and scalable support infrastructure."</p>
+            </div>
+            
+            <h3>Implementation Journey (2020-2025)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Phase</th>
+                        <th>Timeline</th>
+                        <th>Actions</th>
+                        <th>Results</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #FFF9C4;">
+                        <td><strong>1. Pilot</strong></td>
+                        <td>2020-2021<br>12 months</td>
+                        <td>• Sepsis AI in 2 ICUs (Rochester)<br>• 50 physicians/nurses<br>• Dedicated champion on unit daily<br>• Weekly feedback sessions</td>
+                        <td>• Sepsis mortality 22%→16%<br>• 95% user satisfaction<br>• Identified 47 workflow issues</td>
+                    </tr>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>2. Validation</strong></td>
+                        <td>2021-2022<br>6 months</td>
+                        <td>• Repeated in 2 ICUs (Arizona)<br>• Standardized training/workflow from pilot learnings<br>• Tested scalable support model</td>
+                        <td>• Confirmed mortality reduction<br>• Refined playbook<br>• Super-user model validated</td>
+                    </tr>
+                    <tr style="background: #E3F2FD;">
+                        <td><strong>3. Wave 1 Scale</strong></td>
+                        <td>2022<br>6 months</td>
+                        <td>• Expanded to 10 units (all 3 campuses)<br>• 200 users<br>• Super-user network (1 per 20 users)<br>• Online training launched</td>
+                        <td>• 85% adoption<br>• Discovered EHR integration bugs<br>• Fixed before Wave 2</td>
+                    </tr>
+                    <tr style="background: #F3E5F5;">
+                        <td><strong>4. Wave 2-3 Scale</strong></td>
+                        <td>2023-2024<br>18 months</td>
+                        <td>• Deployed to all 62 inpatient units<br>• 2,000 users<br>• Automated monitoring dashboard<br>• 24/7 help desk</td>
+                        <td>• 90% adoption across enterprise<br>• 1,200 sepsis cases detected early/year<br>• ROI: $8M saved annually</td>
+                    </tr>
+                    <tr style="background: #C8E6C9;">
+                        <td><strong>5. Sustain & Expand</strong></td>
+                        <td>2025+<br>Ongoing</td>
+                        <td>• Sepsis AI embedded in culture<br>• Added AKI AI, deterioration index<br>• Exporting playbook to external partners<br>• Continuous model retraining</td>
+                        <td>• Sepsis AI now "standard of care"<br>• New staff trained on AI from day 1<br>• Mayo Platform commercializing models</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Key Success Factors</h3>
+            <ul>
+                <li><strong>Leadership commitment:</strong> CEO personally championed; allocated $50M over 5 years</li>
+                <li><strong>Change management rigor:</strong> Used Kotter framework; celebrated wins relentlessly</li>
+                <li><strong>Physician engagement:</strong> 50+ physician champions across sites</li>
+                <li><strong>Scalable infrastructure:</strong> Platform approach (not one-off custom builds)</li>
+                <li><strong>Patience:</strong> 5-year journey from pilot to enterprise; didn't rush</li>
+            </ul>
+        </div>
+
+        <!-- Slide 18: Summary -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 18 OF 18</div>
+            <h2>Summary: Change Management & Innovation Culture</h2>
+            
+            <div style="background: linear-gradient(135deg, var(--cardio-blue), var(--cardio-blue-dark)); color: white; padding: 30px; border-radius: 12px; margin: 30px 0;">
+                <h3 style="color: white; margin-bottom: 20px; font-size: 1.8rem;">🎯 Key Takeaways</h3>
+                
+                <ol style="font-size: 1.05rem; line-height: 1.9; margin-left: 20px;">
+                    <li><strong>Change is Hard, Especially in Healthcare:</strong> 70% of change initiatives fail. Healthcare is doubly hard (high stakes + traditional + hierarchical). But proven frameworks work: Kotter (organizational) + ADKAR (individual) increase success rate to 70%+.</li>
+                    
+                    <li><strong>Why Change Fails:</strong> Technology push (no user input), poor communication (one email), no champions (IT project not clinical), ignoring resistance (mandate "just do it"), no training, declare victory too early, no metrics. <strong>Avoid these!</strong></li>
+                    
+                    <li><strong>Kotter's 8 Steps:</strong> (1) Create urgency—burn platform, (2) Build coalition—formal power + expertise + credibility, (3) Form vision—clear future state, (4) Enlist army—10-20% actively engaged, (5) Enable action—remove barriers, (6) Generate wins—6-12 months visible success, (7) Sustain acceleration—don't stop, (8) Institute change—embed in culture. <strong>Don't skip steps!</strong></li>
+                    
+                    <li><strong>ADKAR for Individuals:</strong> Each person must progress: Awareness (why?) → Desire (what's in it for me?) → Knowledge (how?) → Ability (can I do it?) → Reinforcement (will it stick?). Diagnose where stuck → targeted intervention. Dr. Martinez won't use AI? Test each stage to find gap.</li>
+                    
+                    <li><strong>AI-Specific Resistance:</strong> Job security fears ("AI will replace me"), trust/black box ("can't trust algorithm"), liability ("am I responsible for AI error?"), workflow disruption ("adds clicks"), equity/bias ("worsens disparities"). Address each with transparency, data, human-in-loop, co-design, monitoring.</li>
+                    
+                    <li><strong>Resistance is Data:</strong> Don't dismiss as "dinosaurs." Resistance signals unmet need, lack of knowledge, legitimate risk, poor communication. Listen, validate, address with evidence, involve resisters in design, pilot with skeptics.</li>
+                    
+                    <li><strong>Psychological Safety is Foundation:</strong> AI requires experimentation → failures. Without safety, people hide failures, don't report AI errors, don't suggest improvements. Amy Edmondson: Safety + accountability = learning zone (high performance). Google: #1 predictor of team effectiveness. Build safety: frame as learning, acknowledge fallibility, model curiosity, thank people for raising concerns, distinguish honest mistakes from recklessness.</li>
+                    
+                    <li><strong>Celebrate Early Wins:</strong> Without visible success in 6-12 months, momentum dies. Good wins are: visible (everyone sees), unambiguous (clearly due to AI), timely (<12 months), related to vision, meaningful (matters to frontline). Communicate 7×7 (7 times, 7 channels). Credit the team, tell stories, connect to vision.</li>
+                    
+                    <li><strong>Scaling is Different from Piloting:</strong> Pilots succeed with champions, resources, attention. Scale loses these while facing new challenges (more users, complexity). 85% of AI pilots never reach production. 6-step scale-up: (1) Validate pilot results (repeat in 2nd site), (2) Standardize model (playbook), (3) Build scalable infrastructure (super-users, help desk, training), (4) Staged rollout (waves not big bang), (5) Continuous monitoring (track by unit), (6) Sunset old system (make irreversible).</li>
+                    
+                    <li><strong>Mayo Clinic Platform Example:</strong> 5-year journey (2020-2025) from pilot (2 ICUs, 50 users) to enterprise (62 units, 2,000 users). Sepsis AI: 22%→16% mortality, $8M saved annually, 90% adoption. Keys: leadership commitment, Kotter framework, physician champions, platform approach, patience. <strong>Proof that enterprise AI scale is possible.</strong></li>
+                </ol>
+            </div>
+            
+            <div class="quote-box" style="margin-top: 30px;">
+                "Technology is the easy part of AI transformation. The hard part is people—getting them to understand why change matters, believe AI will help, learn new skills, adopt new workflows, and sustain new behaviors. Master change management and you can deploy any technology. Ignore it and even the best AI tools become shelfware. At Mayo Clinic Platform, we've learned this lesson through trial and error. Now we treat change management as seriously as algorithm development—and our success rate shows it."
+                <div class="quote-author">— Dr. John Halamka, President, Mayo Clinic Platform</div>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #E85D75, #FF8A9B); color: white; padding: 30px; border-radius: 12px; margin: 30px 0; text-align: center;">
+                <h3 style="font-size: 2rem; margin-bottom: 15px; color: white;">🔄 Your Change Management Journey</h3>
+                <p style="font-size: 1.3rem; margin-bottom: 10px; font-weight: 600;">From Resistance to Adoption</p>
+                <p style="font-size: 1.1rem;">Change is a journey, not an event. Use proven frameworks. Build psychological safety. Celebrate wins. Be patient. Scale deliberately. And remember: technology alone doesn't transform healthcare—people do.</p>
+            </div>
+            
+            <div class="resources" style="margin-top: 30px;">
+                <h4>📚 Continue Learning</h4>
+                <a href="https://hbr.org/2011/12/leading-change-why-transformation-efforts-fail" class="resource-link" target="_blank">📄 Kotter: Leading Change</a>
+                <a href="https://www.prosci.com/methodology/adkar" class="resource-link" target="_blank">🎯 Prosci ADKAR Model</a>
+                <a href="https://www.nejm.org/doi/full/10.1056/NEJMp2033540" class="resource-link" target="_blank">📊 NEJM: AI Implementation</a>
+                <a href="https://hbr.org/2023/05/what-does-it-take-to-build-an-innovation-culture" class="resource-link" target="_blank">🚀 HBR: Innovation Culture</a>
+                <a href="https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/the-organization-blog/psychological-safety-a-meta-analytic-review" class="resource-link" target="_blank">📝 McKinsey: Psychological Safety</a>
+                <a href="https://catalyst.nejm.org/doi/full/10.1056/CAT.20.0035" class="resource-link" target="_blank">💡 NEJM Catalyst: Innovation</a>
+            </div>
+            
+            <div style="margin-top: 40px; padding: 25px; background: var(--success-green); color: white; border-radius: 12px; text-align: center;">
+                <h3 style="font-size: 1.6rem; margin-bottom: 10px;">🎓 Module 1 Complete!</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 15px;">Congratulations! You've completed all 11 lectures in Module 1: Foundations of AI in Cardiovascular Medicine</p>
+                <p style="font-size: 1rem;">You now have comprehensive knowledge spanning epidemiology, AI technology, clinical applications, implementation strategies, value-based care, transformational leadership, and change management</p>
+                <p style="font-size: 1.1rem; font-weight: 600; margin-top: 15px;">You're ready to lead AI transformation in cardiovascular medicine! 🚀❤️</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Previous</button>
+            <div style="text-align: center; flex-grow: 1;">
+                <div style="font-size: 0.95rem; color: var(--text-light); margin-bottom: 10px;">
+                    Module 1 • Week 4 • Lecture 11
+                </div>
+                <a href="https://lectures-module1.vercel.app/" style="color: var(--cardio-navy); text-decoration: none; font-weight: 600;">
+                    ← Back to All Lectures
+                </a>
+            </div>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        </div>
+
+        <!-- Lecture Navigation -->
+        <div style="margin-top: 40px; padding: 30px; background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            <h3 style="color: var(--cardio-navy); text-align: center; margin-bottom: 25px;">Module 1 Lecture Navigation</h3>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 200px; text-align: left;">
+                    <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 5px;">← Previous Lecture</div>
+                    <a href="lecture_1.10_leadership_branded.html" style="font-weight: 600; color: var(--cardio-blue-dark); text-decoration: none; font-size: 1.05rem;">
+                        Lecture 1.10: Transformational Leadership
+                    </a>
+                </div>
+                
+                <div style="flex: 1; min-width: 200px; text-align: center;">
+                    <a href="https://lectures-module1.vercel.app/" style="display: inline-block; padding: 12px 24px; background: var(--cardio-blue); color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">
+                        📚 View All Module 1 Lectures
+                    </a>
+                </div>
+                
+                <div style="flex: 1; min-width: 200px; text-align: right;">
+                    <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 5px;">Next Lecture →</div>
+                    <div style="font-weight: 600; color: var(--text-light); font-size: 1.05rem;">
+                        Module 2 begins next week
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 18;
+        
+        function showSlide(n) {
+            const slides = document.getElementsByClassName('slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (n > totalSlides) { currentSlide = totalSlides; }
+            if (n < 1) { currentSlide = 1; }
+            
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+            }
+            
+            if (slides[currentSlide - 1]) {
+                slides[currentSlide - 1].classList.add('active');
+            }
+            
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('currentSlide').textContent = currentSlide;
+            
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+        
+        function jumpToSlide(slideNumber) {
+            if (slideNumber > totalSlides) slideNumber = totalSlides;
+            if (slideNumber < 1) slideNumber = 1;
+            currentSlide = slideNumber;
+            showSlide(currentSlide);
+            const navMenu = document.getElementById('navMenu');
+            if (navMenu) navMenu.classList.remove('active');
+        }
+        
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            if (navMenu) navMenu.classList.toggle('active');
+        }
+        
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') changeSlide(-1);
+            else if (event.key === 'ArrowRight') changeSlide(1);
+            else if (event.key === 'Home') jumpToSlide(1);
+            else if (event.key === 'End') jumpToSlide(totalSlides);
+        });
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
